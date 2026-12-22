@@ -2,6 +2,7 @@ import { Router } from 'express';
 import mongoose from 'mongoose';
 import { z } from 'zod';
 import Turf, { SPORTS } from '../models/Turf.js';
+import Booking from '../models/Booking.js';
 import { verifyToken, verifyOwner, verifyRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
@@ -102,6 +103,11 @@ router.patch('/:id', verifyToken, ownerOrAdmin, validate(turfSchema.partial()), 
 });
 
 router.delete('/:id', verifyToken, ownerOrAdmin, loadOwnTurf, async (req, res) => {
+  // Players who already paid would lose their booking, so refuse.
+  if (await Booking.exists({ turf: req.turf._id, status: { $in: ['paid', 'approved'] } })) {
+    return res.status(409).json({ message: 'This turf has upcoming paid bookings. Cancel them first.' });
+  }
+  await Booking.deleteMany({ turf: req.turf._id, paidAt: { $exists: false } });
   await req.turf.deleteOne();
   res.json({ message: 'Turf deleted' });
 });

@@ -4,8 +4,11 @@ import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 
 process.env.JWT_SECRET = 'test-secret';
+process.env.STRIPE_SECRET_KEY = 'sk_test_dummy'; // tests replace Stripe calls with fakes
+process.env.CLIENT_URL = 'http://client.test';
 const { default: app } = await import('../src/app.js');
 export const { default: User } = await import('../src/models/User.js');
+export const { stripe } = await import('../src/utils/stripe.js');
 
 let mongo, server, base;
 

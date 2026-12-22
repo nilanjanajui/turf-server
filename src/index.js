@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import app from './app.js';
 
-for (const key of ['MONGODB_URI', 'JWT_SECRET', 'CLIENT_URL']) {
+for (const key of ['MONGODB_URI', 'JWT_SECRET', 'CLIENT_URL', 'STRIPE_SECRET_KEY']) {
   if (!process.env[key]) throw new Error(`Missing env variable: ${key}`);
 }
 
