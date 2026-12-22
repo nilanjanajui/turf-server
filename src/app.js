@@ -6,6 +6,7 @@ import userRoutes from './routes/users.js';
 import turfRoutes from './routes/turfs.js';
 import bookingRoutes from './routes/bookings.js';
 import paymentRoutes from './routes/payments.js';
+import statsRoutes from './routes/stats.js';
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/turfs', turfRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/payments', paymentRoutes);
+app.use('/api/stats', statsRoutes);
 
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 
