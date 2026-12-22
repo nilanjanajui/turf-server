@@ -4,6 +4,7 @@ import { z } from 'zod';
 import User, { ROLES } from '../models/User.js';
 import { verifyToken, verifyAdmin } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
 
 const router = Router();
 
@@ -19,8 +20,7 @@ router.get('/', async (req, res) => {
   const filter = {};
   if (role && ROLES.includes(role)) filter.role = role;
   if (search) {
-    // Escape regex characters so user input can't break or slow the query.
-    const safe = String(search).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const safe = escapeRegex(search);
     filter.$or = [{ name: { $regex: safe, $options: 'i' } }, { email: { $regex: safe, $options: 'i' } }];
   }
 

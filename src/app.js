@@ -3,6 +3,7 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import authRoutes from './routes/auth.js';
 import userRoutes from './routes/users.js';
+import turfRoutes from './routes/turfs.js';
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use(cookieParser());
 app.get('/', (req, res) => res.json({ message: 'Turf booking API is running' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/turfs', turfRoutes);
 
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 

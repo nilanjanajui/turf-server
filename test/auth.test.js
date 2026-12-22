@@ -1,36 +1,6 @@
-import { test, before, after } from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
-
-process.env.JWT_SECRET = 'test-secret';
-const { default: app } = await import('../src/app.js');
-const { default: User } = await import('../src/models/User.js');
-
-let mongo, server, base;
-
-before(async () => {
-  mongo = await MongoMemoryServer.create();
-  await mongoose.connect(mongo.getUri());
-  server = app.listen(0);
-  base = `http://localhost:${server.address().port}/api`;
-});
-
-after(async () => {
-  server.close();
-  await mongoose.disconnect();
-  await mongo.stop();
-});
-
-// Small helper: sends JSON, returns { status, body, cookie }.
-async function call(method, path, body, cookie) {
-  const res = await fetch(base + path, {
-    method,
-    headers: { 'Content-Type': 'application/json', ...(cookie && { Cookie: cookie }) },
-    body: body && JSON.stringify(body),
-  });
-  return { status: res.status, body: await res.json(), cookie: res.headers.get('set-cookie')?.split(';')[0] };
-}
+import { call, User } from './helpers.js';
 
 test('register, login, roles and blocking', async () => {
   // validation

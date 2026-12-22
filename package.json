@@ -10,7 +10,7 @@
     "dev": "node --watch --env-file=.env src/index.js",
     "start": "node src/index.js",
     "seed:admin": "node --env-file=.env src/seedAdmin.js",
-    "test": "node --test"
+    "test": "node --test test/*.test.js"
   },
   "repository": {
     "type": "git",
